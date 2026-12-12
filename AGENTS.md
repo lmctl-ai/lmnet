@@ -2,6 +2,13 @@
 
 lmnet is a statically linked Linux network toolbox in one executable (embedded iputils `ping`/`tracepath`, iperf3, plus structured `dns`, `dig`, `route`, `scan`, ... commands) and an `lmcode` host for lmscript.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmnet
+depends_on: lmctl-ai/lmcode-cpp   # sdk.lock pin
+```
+
 ## Start here
 
 - Read `durable-memory/index.md` first (project memory).
