@@ -98,7 +98,7 @@ jobs:
   # release object; the branch head is always "the latest main build".
   publish:
     needs: build
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.only == 'all'))
     runs-on: ubuntu-24.04
     permissions:
       contents: write # push to the dist branch
@@ -110,7 +110,12 @@ jobs:
           merge-multiple: true
 
       - name: checksums
-        run: (cd "${{ runner.temp }}/bins" && sha256sum lmnet-* > SHA256SUMS)
+        run: |
+          cd "${{ runner.temp }}/bins"
+          for arch in linux-x64 linux-arm64; do
+            test -f "lmnet-$arch" || { echo "missing lmnet-$arch; refusing partial dist publish" >&2; exit 1; }
+          done
+          sha256sum lmnet-* > SHA256SUMS
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
